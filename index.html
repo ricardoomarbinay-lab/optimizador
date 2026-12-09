@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMPERIO RP FPS OPTIMIZER — Menos tirones. Más espacio.</title>
+  <meta name="description" content="Diagnóstico real, optimización reversible y limpieza profunda para FiveM en Imperio RP. Portable, sin DLLs y sin promesas mágicas.">
+  <meta name="theme-color" content="#080811">
+  <meta property="og:title" content="IMPERIO RP FPS OPTIMIZER">
+  <meta property="og:description" content="Diagnóstico, ajustes reversibles y limpieza de espacio para FiveM. Hecho para Imperio RP.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5.2 4L12 5l3.8 8L21 9l-1 9"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="12" cy="4" r="1.2"/><circle cx="20.5" cy="8" r="1.2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.6"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v15M12 6 4 4v15l8 2 8-2V4l-8 2Z"/><path d="M7 8.5l3 .7M7 12l3 .7M14 9.2l3-.7M14 12.7l3-.7"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 4h6M6.5 7l1 14h9l1-14M10 10.5v7M14 10.5v7"/></symbol>
+    <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="2.5"/><path d="M4 6v12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V6"/><circle cx="12" cy="12" r="1.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6M5.5 5.5l4 4M14.5 14.5l4 4M18.5 5.5l-4 4M9.5 14.5l-4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8.5 11.5 2.5 2.5 5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 18v2h16v-2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5.5 5.5L20 6.5"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 10.5 4v7H3V5.5ZM12 3.7 21 2v9h-9V3.7ZM3 13h7.5v7L3 18.5V13ZM12 13h9v9l-9-1.7V13Z"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-plane"></div>
+    <div class="beams"></div>
+    <svg class="city" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="cityFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#180d2e" stop-opacity="0"/>
+          <stop offset="1" stop-color="#160a2d" stop-opacity=".85"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#cityFade)" d="M0 320V232h38v-52h26v52h22v-83h36v83h19v-40h44v40h21V167h31v65h27v-98h48v98h23v-49h39v49h21V138h35v94h27v-57h45v57h22v-77h34v77h25v-41h48v41h26v-65h32v65h27v-99h47v99h22v-52h41v52h23v-34h37v34h26v-89h45v89h24v-58h38v58h23v-33h41v33h20v-77h37v77h28v-49h43v49h23V191h39v41h27v-67h44v67h23v-42h41v42h22v-73h33v73h24v-38h42v38h20v-52h37v52h23v-27h35v27h24v-61h40v61h23v-39h35v39h19v-28h31v28h20v-48h33v48h22v-29h29v29h20v-44h30v44h21v-24h27v24h17v-36h26v36h17v-22h24v22h16v-33h24v33h15v-19h22v19h14v-26h22v26h14v-17h20v17h12v-13h18v13h10v-8h14v8h10v-4h12v4h8v-3h10v3z"/>
+    </svg>
+  </div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="IMPERIO RP FPS Optimizer">
+      <span class="brand-mark"><svg><use href="#i-crown"/></svg></span>
+      <span class="brand-text"><strong>IMPERIO RP</strong><small>FPS OPTIMIZER</small></span>
+    </a>
+    <nav class="site-nav" id="siteNav">
+      <a href="#rendimiento">Rendimiento</a>
+      <a href="#espacio">Liberar espacio</a>
+      <a href="#guia">Guía</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="downloads/ImperioRP-FPS-Optimizer_v1.2.0.zip" download>ZIP</a>
+      <a class="btn btn-primary btn-sm" href="downloads/ImperioRP_FPS_Optimizer.exe" download>
+        <svg><use href="#i-download"/></svg> Descargar
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="eyebrow-dot"></span> v1.2.0 · Windows 10/11 · Hecho para Imperio RP</div>
+        <h1 class="reveal">Menos tirones.<br><span class="text-gradient">Más espacio.</span><br>Cero humo.</h1>
+        <p class="hero-lead reveal">Diagnóstico real, ajustes reversibles y limpieza profunda para FiveM. Sin DLLs, sin cheats y sin prometer FPS que tu PC no puede dar.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary btn-lg" href="downloads/ImperioRP_FPS_Optimizer.exe" download>
+            <svg><use href="#i-download"/></svg> Descargar para Windows
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#espacio">Ver qué hace <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-meta reveal">
+          <span><svg><use href="#i-windows"/></svg> Windows 10/11</span>
+          <span><svg><use href="#i-shield"/></svg> Cambios reversibles</span>
+          <span><svg><use href="#i-lock"/></svg> Sin telemetría</span>
+        </div>
+        <div class="hero-note reveal">Portable · 229 KB · Requiere permisos de administrador · Código fuente incluido.</div>
+      </div>
+
+      <div class="hero-visual reveal" id="heroVisual">
+        <div class="app-glow"></div>
+        <div class="app-window" id="appWindow">
+          <aside class="mock-sidebar">
+            <div class="mock-brand">
+              <span class="mock-brand-mark"><svg><use href="#i-crown"/></svg></span>
+              <div><strong>IMPERIO RP</strong><small>OPTIMIZADOR</small></div>
+            </div>
+            <div class="mock-label">SISTEMA</div>
+            <div class="mock-nav"><span class="mock-icon"><svg><use href="#i-trash"/></svg></span> Liberar espacio</div>
+            <div class="mock-label">NAVEGACIÓN</div>
+            <div class="mock-nav active"><span class="mock-icon"><svg><use href="#i-gauge"/></svg></span> Optimizar <svg class="mock-chev"><use href="#i-chevron"/></svg></div>
+            <div class="mock-nav"><span class="mock-icon"><svg><use href="#i-pulse"/></svg></span> Diagnóstico</div>
+            <div class="mock-nav"><span class="mock-icon"><svg><use href="#i-book"/></svg></span> Guía</div>
+            <div class="mock-nav"><span class="mock-icon"><svg><use href="#i-log"/></svg></span> Registro</div>
+            <div class="mock-sidebar-bottom">
+              <div class="mock-restore">Restaurar cambios</div>
+              <div class="mock-status"><span class="status-dot"></span><div><strong>Cambios reversibles</strong><small>Copia automática activa</small></div></div>
+            </div>
+            <div class="mock-crown"><svg><use href="#i-crown"/></svg></div>
+          </aside>
+          <div class="mock-main">
+            <div class="mock-top">
+              <div class="mock-top-icon"><svg><use href="#i-spark"/></svg></div>
+              <div><h3>Centro de optimización</h3><p>Diagnóstico, ajustes y rendimiento para FiveM.</p></div>
+              <div class="mock-chips"><span><i></i> FIVEM DETECTADO</span><span class="chip-admin"><i></i> ADMIN</span></div>
+            </div>
+            <div class="mock-stats">
+              <div class="mock-stat"><div class="mock-stat-head"><span class="mini-icon amber"><svg><use href="#i-shield"/></svg></span> ESTADO</div><strong>Ajustes</strong><small>4 avisos · sin críticos</small><div class="mock-bar"><i style="width:42%"></i></div></div>
+              <div class="mock-stat"><div class="mock-stat-head"><span class="mini-icon violet"><svg><use href="#i-disk"/></svg></span> VRAM</div><strong>4.0 GB</strong><small>GTX 1650 · 50% de 8 GB</small><div class="mock-bar"><i style="width:50%"></i></div></div>
+              <div class="mock-stat"><div class="mock-stat-head"><span class="mini-icon teal"><svg><use href="#i-network"/></svg></span> RAM LIBRE</div><strong>3.9 GB</strong><small>de 13.9 GB</small><div class="mock-bar"><i style="width:28%"></i></div></div>
+              <div class="mock-stat"><div class="mock-stat-head"><span class="mini-icon amber"><svg><use href="#i-disk"/></svg></span> ESPACIO</div><strong>15.3 GB</strong><small>SSD · NVMe · C:</small><div class="mock-bar"><i style="width:11%"></i></div></div>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-plan">
+                <div class="mock-plan-head"><span class="mini-icon violet"><svg><use href="#i-spark"/></svg></span><div><strong>Plan de optimización</strong><small>Elegí qué aplicar. Todo respaldado.</small></div><span class="mock-pill">5 ACTIVOS</span></div>
+                <div class="mock-category"><i></i> RECOMENDADO</div>
+                <div class="mock-row"><span class="mock-row-icon violet"><svg><use href="#i-gauge"/></svg></span><div><strong>Prioridad alta de CPU</strong><small>Más tiempo de CPU para FiveM.</small></div><span class="mock-tag">RECOMENDADO</span><span class="mock-switch on"></span></div>
+                <div class="mock-row"><span class="mock-row-icon teal"><svg><use href="#i-shield"/></svg></span><div><strong>Exclusión de Defender</strong><small>Solo la carpeta de FiveM.</small></div><span class="mock-tag">SEGURIDAD</span><span class="mock-switch on"></span></div>
+                <div class="mock-row"><span class="mock-row-icon amber"><svg><use href="#i-pulse"/></svg></span><div><strong>Plan de energía</strong><small>Alto rendimiento.</small></div><span class="mock-switch on"></span></div>
+                <div class="mock-action"><span><svg><use href="#i-check"/></svg> 5 cambios listos</span><b>Aplicar 5 cambios <svg><use href="#i-chevron"/></svg></b></div>
+              </div>
+              <div class="mock-side">
+                <div class="mock-card"><div class="mock-card-head"><span class="mini-icon amber"><svg><use href="#i-spark"/></svg></span> Prioridades</div><div class="mock-priority"><span class="sev amber"></span><div><strong>VRAM ajustada</strong><small>Texturas en Normal y MSAA off.</small></div></div><div class="mock-priority"><span class="sev teal"></span><div><strong>RAM justa</strong><small>Cerrá apps de fondo.</small></div></div><div class="mock-priority"><span class="sev amber"></span><div><strong>Espacio libre</strong><small>15.3 GB en C:.</small></div></div></div>
+                <div class="mock-card"><div class="mock-card-head"><span class="mini-icon teal"><svg><use href="#i-disk"/></svg></span> Equipo <span class="mock-ssd">SSD</span></div><div class="mock-kv"><span>CPU</span><b>Ryzen 5 5600G</b></div><div class="mock-kv"><span>GPU</span><b>GTX 1650</b></div><div class="mock-kv"><span>RAM</span><b>13.9 GB</b></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-clean">
+          <span class="float-icon"><svg><use href="#i-trash"/></svg></span>
+          <div><small>ANÁLISIS DE EJEMPLO</small><strong>48.1 GB liberables</strong><span>41.7 GB en caché FiveM</span></div>
+          <span class="float-ring"></span>
+        </div>
+        <div class="float-card float-safe">
+          <span class="float-icon green"><svg><use href="#i-shield"/></svg></span>
+          <div><strong>Todo reversible</strong><span>Backup antes de tocar Windows</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip reveal" aria-label="Características de confianza">
+      <div><svg><use href="#i-lock"/></svg><span>Sin DLLs ni inyección</span></div>
+      <div><svg><use href="#i-shield"/></svg><span>Backup y restauración</span></div>
+      <div><svg><use href="#i-disk"/></svg><span>Limpieza con confirmación</span></div>
+      <div><svg><use href="#i-monitor"/></svg><span>Portable, sin instalador</span></div>
+      <div><svg><use href="#i-crown"/></svg><span>Identidad Imperio RP</span></div>
+    </section>
+
+    <section class="section" id="rendimiento">
+      <div class="section-head reveal">
+        <span class="kicker">RENDIMIENTO SIN HUMO</span>
+        <h2>No es un booster.<br>Es entender qué te está frenando.</h2>
+        <p>La app mira tu hardware, FiveM y Windows. Después aplica cambios concretos, reversibles y explicados. Si el cuello de botella es el servidor, te lo dice.</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card span-7 reveal">
+          <div class="card-icon violet"><svg><use href="#i-pulse"/></svg></div>
+          <span class="card-kicker">DIAGNÓSTICO</span>
+          <h3>Una radiografía honesta de tu PC.</h3>
+          <p>CPU, GPU, VRAM, RAM, discos, plan de energía, Defender y el estado real de FiveM. Sin métricas inventadas.</p>
+          <div class="mini-chart" aria-hidden="true">
+            <div class="chart-card"><span>VRAM</span><b>4.0 GB</b><div class="chart-bar"><i style="width:50%"></i></div></div>
+            <div class="chart-card"><span>RAM LIBRE</span><b>3.9 GB</b><div class="chart-bar"><i style="width:28%"></i></div></div>
+            <div class="chart-card"><span>DISCO</span><b>15.3 GB</b><div class="chart-bar amber"><i style="width:11%"></i></div></div>
+          </div>
+        </article>
+        <article class="bento-card span-5 reveal">
+          <div class="card-icon teal"><svg><use href="#i-shield"/></svg></div>
+          <span class="card-kicker">OPTIMIZACIÓN</span>
+          <h3>Cambios que podés deshacer.</h3>
+          <p>Prioridad de CPU, GPU dedicada, Game DVR, energía y exclusión de Defender. Todo con copia previa y botón de restauración.</p>
+          <ul class="check-list">
+            <li><svg><use href="#i-check"/></svg> Sin tocar archivos de GTA V o FiveM</li>
+            <li><svg><use href="#i-check"/></svg> Sin servicios de Windows roto</li>
+            <li><svg><use href="#i-check"/></svg> Sin “tweaks” de 2012</li>
+          </ul>
+        </article>
+        <article class="bento-card span-5 reveal">
+          <div class="card-icon amber"><svg><use href="#i-book"/></svg></div>
+          <span class="card-kicker">GUÍA</span>
+          <h3>Los ajustes que sí mueven la aguja.</h3>
+          <p>Texturas, MSAA, sombras, distancia extendida y presupuesto de VRAM explicados para tu placa, no para una genérica.</p>
+          <div class="setting-lines">
+            <span>Distancia extendida <b>0</b></span>
+            <span>MSAA <b>Off</b></span>
+            <span>Presupuesto VRAM <b>0%</b></span>
+          </div>
+        </article>
+        <article class="bento-card span-7 reveal">
+          <div class="card-icon green"><svg><use href="#i-lock"/></svg></div>
+          <span class="card-kicker">TRANSPARENCIA</span>
+          <h3>Sabés qué toca. Y qué no.</h3>
+          <p>El código fuente está incluido. No hay telemetría, no hay DLLs, no hay “FPS unlocker” ni procesos ocultos. Si algo no se puede arreglar desde el cliente, la app lo dice.</p>
+          <div class="honesty-inline"><span>✔ Reversible</span><span>✔ Portable</span><span>✔ Sin telemetría</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cleanup-section" id="espacio">
+      <div class="cleanup-copy reveal">
+        <span class="kicker">NUEVO EN v1.2.0</span>
+        <h2>El disco lleno también<br><span class="text-gradient">te está tirando FPS.</span></h2>
+        <p>La nueva sección <strong>SISTEMA → Liberar espacio</strong> analiza temporales, papelera, cachés de navegadores, shaders y todo lo que FiveM dejó atrás. Vos elegís qué borrar; la app confirma antes.</p>
+        <ul class="feature-list">
+          <li><span class="feature-dot violet"></span><div><strong>Copias .backup de FiveM</strong><small>En la prueba detectó 41.7 GB sin afectar el juego actual.</small></div></li>
+          <li><span class="feature-dot teal"></span><div><strong>Temporales y papelera</strong><small>Con tamaño real y confirmación explícita.</small></div></li>
+          <li><span class="feature-dot amber"></span><div><strong>Cachés de navegadores y shaders</strong><small>Opcionales, con avisos y omisión si están en uso.</small></div></li>
+          <li><span class="feature-dot blue"></span><div><strong>Todos tus discos</strong><small>Espacio libre, total y barra de uso en una sola vista.</small></div></li>
+        </ul>
+        <a class="text-link" href="#descargar">Probar el análisis <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="cleanup-visual reveal">
+        <div class="disk-panel">
+          <div class="disk-panel-head"><span class="mini-icon violet"><svg><use href="#i-trash"/></svg></span><div><strong>Liberar espacio</strong><small>Análisis de ejemplo</small></div><span class="live-pill"><i></i> LISTO</span></div>
+          <div class="disk-hero">
+            <div class="disk-ring" id="diskRing">
+              <svg viewBox="0 0 220 220">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#20d9a0"/>
+                    <stop offset=".46" stop-color="#a855f7"/>
+                    <stop offset="1" stop-color="#6921e6"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="110" cy="110" r="88"/>
+                <circle class="ring-value" cx="110" cy="110" r="88"/>
+              </svg>
+              <div class="disk-ring-center"><strong>48.1</strong><span>GB liberables</span></div>
+            </div>
+            <div class="disk-stats">
+              <div><span>ESPACIO LIBRE</span><b>15.3 GB</b><small>de 475.8 GB en C:</small></div>
+              <div><span>CACHÉ FIVEM</span><b>41.7 GB</b><small>copias .backup</small></div>
+            </div>
+          </div>
+          <div class="cleanup-list">
+            <div class="cleanup-item"><span class="cleanup-icon teal"><svg><use href="#i-trash"/></svg></span><div><strong>Copias de caché FiveM</strong><small>41.7 GB · seleccionado</small></div><span class="check-pill">✔</span></div>
+            <div class="cleanup-item"><span class="cleanup-icon amber"><svg><use href="#i-disk"/></svg></span><div><strong>Temporales de Windows</strong><small>2.3 GB · seleccionado</small></div><span class="check-pill">✔</span></div>
+            <div class="cleanup-item"><span class="cleanup-icon violet"><svg><use href="#i-spark"/></svg></span><div><strong>Informes de errores</strong><small>285.3 MB · seleccionado</small></div><span class="check-pill">✔</span></div>
+            <div class="cleanup-item muted"><span class="cleanup-icon blue"><svg><use href="#i-network"/></svg></span><div><strong>Caché de navegadores</strong><small>Cerrá los navegadores primero</small></div><span class="toggle"></span></div>
+          </div>
+          <div class="disk-footer"><span><svg><use href="#i-check"/></svg> 44.3 GB listos para liberar</span><b>Liberar espacio <svg><use href="#i-chevron"/></svg></b></div>
+        </div>
+        <div class="cleanup-note"><svg><use href="#i-shield"/></svg> No toca documentos, fotos, partidas ni contraseñas.</div>
+      </div>
+    </section>
+
+    <section class="section" id="guia">
+      <div class="section-head reveal">
+        <span class="kicker">CÓMO FUNCIONA</span>
+        <h2>Tres pasos. Cero misterio.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step-num">01</span><div class="step-icon"><svg><use href="#i-pulse"/></svg></div><h3>Analizá</h3><p>Abrí la app, esperá el diagnóstico y mirá el estado real de tu PC y FiveM.</p></div>
+        <div class="step reveal"><span class="step-num">02</span><div class="step-icon"><svg><use href="#i-spark"/></svg></div><h3>Elegí</h3><p>Dejá los ajustes recomendados, marcá qué cachés querés limpiar y revisá las advertencias.</p></div>
+        <div class="step reveal"><span class="step-num">03</span><div class="step-icon"><svg><use href="#i-check"/></svg></div><h3>Probá</h3><p>Aplicá, jugá en la misma zona y compará. Si algo empeora, restaurá los cambios.</p></div>
+      </div>
+    </section>
+
+    <section class="section honesty-section">
+      <div class="honest-card yes reveal">
+        <span class="kicker teal-text">LO QUE SÍ HACE</span>
+        <h3>Te da información y control.</h3>
+        <ul class="check-list">
+          <li><svg><use href="#i-check"/></svg> Diagnóstico de hardware y FiveM</li>
+          <li><svg><use href="#i-check"/></svg> Ajustes de Windows reversibles</li>
+          <li><svg><use href="#i-check"/></svg> Limpieza de cachés con confirmación</li>
+          <li><svg><use href="#i-check"/></svg> Guía de settings para tu VRAM</li>
+          <li><svg><use href="#i-check"/></svg> Log de todo lo que hizo</li>
+        </ul>
+      </div>
+      <div class="honest-card no reveal">
+        <span class="kicker amber-text">LO QUE NO HACE</span>
+        <h3>No inventa milagros.</h3>
+        <ul class="cross-list">
+          <li><span>✕</span> No arregla un MLO o script del servidor</li>
+          <li><span>✕</span> No inyecta DLLs ni modifica GTA V</li>
+          <li><span>✕</span> No promete +100 FPS garantizados</li>
+          <li><span>✕</span> No borra documentos personales</li>
+          <li><span>✕</span> No requiere instalar nada extra</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section download-section" id="descargar">
+      <div class="download-card reveal">
+        <div class="download-glow"></div>
+        <div class="download-copy">
+          <span class="kicker">LISTO PARA PROBAR</span>
+          <h2>Tu próxima partida<br>empieza por acá.</h2>
+          <p>Descargá el ejecutable portable para Windows 10/11. Sin instalador. Sin telemetría. Con backup y código fuente incluidos.</p>
+          <div class="download-actions">
+            <a class="btn btn-primary btn-lg" href="downloads/ImperioRP_FPS_Optimizer.exe" download><svg><use href="#i-download"/></svg> Descargar .EXE</a>
+            <a class="btn btn-ghost btn-lg" href="downloads/ImperioRP-FPS-Optimizer_v1.2.0.zip" download><svg><use href="#i-download"/></svg> Bajar ZIP completo</a>
+          </div>
+          <div class="download-meta">
+            <span><svg><use href="#i-windows"/></svg> Windows 10/11 · .NET 4.8</span>
+            <span><svg><use href="#i-lock"/></svg> 229 KB · Portable</span>
+          </div>
+          <div class="hash-row">
+            <code id="shaText">2E594DC1E42AADE9036478FA8920FDFC48F5B7E27D9A2E8649D001040B4AE883</code>
+            <button class="copy-btn" id="copySha" aria-label="Copiar SHA-256"><svg><use href="#i-copy"/></svg><span>Copiar</span></button>
+          </div>
+        </div>
+        <div class="download-side">
+          <div class="security-card"><div class="security-head"><span class="mini-icon green"><svg><use href="#i-shield"/></svg></span><strong>Antes de ejecutar</strong></div><p>Es un EXE sin firma digital. Si SmartScreen lo bloquea, elegí <strong>Más información → Ejecutar de todas formas</strong>. La app pide UAC porque modifica ajustes del sistema.</p></div>
+          <div class="security-card"><div class="security-head"><span class="mini-icon violet"><svg><use href="#i-crown"/></svg></span><strong>No oficial</strong></div><p>Herramienta comunitaria para Imperio RP. No está afiliada a Cfx.re, Rockstar Games ni al staff del servidor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="section-head reveal">
+        <span class="kicker">PREGUNTAS FRECUENTES</span>
+        <h2>Lo que conviene saber.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>¿Esto arregla los FPS que caen a 3 al moverme?<span>+</span></summary><p>Ataca las causas del cliente: VRAM, RAM, caché, disco y ajustes de Windows. Si el problema lo genera un recurso del servidor, ningún programa local puede arreglarlo. La app te ayuda a distinguirlo y te dice qué hacer.</p></details>
+        <details><summary>¿Borra mis archivos personales?<span>+</span></summary><p>No. El módulo de espacio solo trabaja con temporales, papelera, cachés y copias .backup. No toca documentos, fotos, descargas, partidas, contraseñas ni cookies de sesión. Igual muestra una confirmación antes de borrar.</p></details>
+        <details><summary>¿Qué es la copia .backup de FiveM?<span>+</span></summary><p>Cuando limpiás la caché del servidor desde la app, la mueve a una carpeta `.backup` para poder restaurarla. Si ya no la necesitás, el nuevo módulo la puede borrar y liberar ese espacio.</p></details>
+        <details><summary>¿Es seguro excluir FiveM de Defender?<span>+</span></summary><p>Reduce el escaneo en tiempo real solo de la carpeta de FiveM. Es un intercambio de rendimiento por seguridad y se puede revertir desde la app. No desactiva Defender para todo el sistema.</p></details>
+        <details><summary>¿Por qué el EXE no está firmado?<span>+</span></summary><p>Es un proyecto comunitario sin certificado comercial. SmartScreen puede mostrar una advertencia. El código fuente está incluido en el ZIP para que puedas revisarlo o compilarlo vos mismo.</p></details>
+        <details><summary>¿Funciona en cualquier servidor de FiveM?<span>+</span></summary><p>Sí, los ajustes de Windows y el diagnóstico son generales. La guía está pensada para servidores de rol con contenido custom como Imperio RP, donde el streaming de assets es más exigente.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark"><svg><use href="#i-crown"/></svg></span><div><strong>IMPERIO RP</strong><small>FPS OPTIMIZER · v1.2.0</small></div></div>
+    <p>Hecho para Imperio RP. Herramienta no oficial. Windows 10/11 · .NET Framework 4.8.</p>
+    <div class="footer-links"><a href="#rendimiento">Rendimiento</a><a href="#espacio">Liberar espacio</a><a href="downloads/ImperioRP_FPS_Optimizer.exe" download>Descargar</a><a href="#faq">FAQ</a></div>
+    <span class="footer-year">© <span id="year"></span> Imperio RP FPS Optimizer</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">SHA-256 copiado</div>
+  <script src="app.js"></script>
+</body>
+</html>
+
